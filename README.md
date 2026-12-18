@@ -8,6 +8,39 @@ Supported dialects: **PostgreSQL**, **CockroachDB**, **YugabyteDB**, **Amazon Re
 
 ---
 
+## Demo & Screenshots
+
+- **Sample workflow:** [examples/sample-workflow-sql-builder.json](examples/sample-workflow-sql-builder.json)
+
+### Canvas Execution (Visual Row Query)
+Queries `orders` in PostgreSQL (`demo_a` schema) with visual column selection, `ORDER BY total DESC`, and `LIMIT 10` — no raw SQL required.
+
+![Canvas Execution](https://raw.githubusercontent.com/tedious-code/n8n-nodes-fox-schema-sql-builder/main/screenshots/canvas-executed.png)
+
+### Node Configuration, Input & Output
+![Node Input and Output](https://raw.githubusercontent.com/tedious-code/n8n-nodes-fox-schema-sql-builder/main/screenshots/node-input-output.png)
+
+### Example Configuration & Output (`Row → Get`)
+
+Configuration:
+- **Credential:** `Fox Schema DB Postgres (demo_a)`
+- **Resource / Operation:** `Row` → `Get`
+- **Table / View:** `orders` (loaded via FoxSchema catalog introspection)
+- **Select:** `id`, `customer_id`, `total`, `status`, `notes`
+- **Order By:** `total DESC` · **Limit:** `10`
+
+Output (4 items):
+```json
+[
+  { "id": 101, "customer_id": 1, "total": "698.00", "status": "delivered", "notes": "Annual enterprise renewal" },
+  { "id": 103, "customer_id": 2, "total": "248.00", "status": "pending", "notes": "Awaiting wire confirmation" },
+  { "id": 102, "customer_id": 1, "total": "199.00", "status": "confirmed", "notes": "Additional seat" },
+  { "id": 104, "customer_id": 3, "total": "49.00", "status": "shipped", "notes": "Starter pack" }
+]
+```
+
+---
+
 ## Install (community node)
 
 1. In n8n: **Settings → Community nodes → Install**
