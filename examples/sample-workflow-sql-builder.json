@@ -1,0 +1,92 @@
+{
+  "name": "Fox Schema SQL Builder - Visual Query",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "sb-trigger",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "allowUnsafeSql": false,
+        "tableId": {
+          "mode": "list",
+          "value": "orders"
+        },
+        "select": {
+          "fields": [
+            {
+              "mode": "column",
+              "column": "id"
+            },
+            {
+              "mode": "column",
+              "column": "customer_id"
+            },
+            {
+              "mode": "column",
+              "column": "total"
+            },
+            {
+              "mode": "column",
+              "column": "status"
+            },
+            {
+              "mode": "column",
+              "column": "notes"
+            }
+          ]
+        },
+        "orderBy": {
+          "fields": [
+            {
+              "mode": "column",
+              "column": "total",
+              "direction": "DESC"
+            }
+          ]
+        },
+        "rowLimit": 10
+      },
+      "id": "sb-node",
+      "name": "Fox Schema SQL Builder",
+      "type": "n8n-nodes-fox-schema-sql-builder.foxSchemaSqlBuilder",
+      "typeVersion": 1,
+      "position": [
+        300,
+        220
+      ],
+      "credentials": {
+        "foxSchemaDbCredentialsApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Fox Schema DB Postgres (demo_a)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Fox Schema SQL Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
